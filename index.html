@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090812"><title>A.S.T.A. | Live Avatar Lab</title>
+<style>
+:root{color-scheme:dark;--cyan:#56d9ff;--violet:#a879ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#292044 0,#100e1b 48%,#08070d 100%);color:#f4f0ff;font:15px/1.45 system-ui,sans-serif;min-height:100svh}
+main{width:min(100%,980px);margin:auto;padding:20px 16px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;letter-spacing:.22em}.brand small{display:block;font-size:10px;color:#a99cbd;letter-spacing:.16em;font-weight:500}.live{font-size:11px;color:#9feaff;border:1px solid #32647b;border-radius:99px;padding:6px 10px}
+.stage{position:relative;margin:18px auto 14px;max-width:660px;height:min(68svh,620px);min-height:390px;border:1px solid #39304d;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#30244c 0,#171326 48%,#0c0a13 100%);box-shadow:0 20px 70px #0008}
+.avatar{position:absolute;width:min(100%,570px);height:100%;left:50%;transform:translateX(-50%)}#asta{width:100%;height:100%;overflow:visible}
+.hairBack{fill:#171321;stroke:#59427d;stroke-width:3}.hair{fill:#211a2c;stroke:#6e55a0;stroke-width:2}.shine{fill:none;stroke:#8c64d5;stroke-width:5;opacity:.5;stroke-linecap:round}
+.skin{fill:#ffe0dc;stroke:#d9aeb8;stroke-width:1.5}.shadow{fill:#d99da9;opacity:.28}.eyeWhite{fill:#fff}.iris{fill:url(#iris)}.pupil{fill:#18254d}.glint{fill:#fff}.brow{fill:none;stroke:#382b40;stroke-width:6;stroke-linecap:round}
+.jacket{fill:#171720;stroke:#55536b;stroke-width:3}.jacket2{fill:#242331;stroke:#646078;stroke-width:2}.cyan{fill:#56d9ff}.line{fill:none;stroke:#56d9ff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.mouth{fill:#9e455d;stroke:#783c55;stroke-width:2}.mouthInner{fill:#3a1428}.teeth{fill:#fff}
+#head,#hairFront,#arms,#body,#hairBackGroup{transform-box:fill-box;transform-origin:center}
+#head{transition:transform .45s ease}#hairFront{transform-origin:50% 5%;animation:hairfloat 4.5s ease-in-out infinite}#hairBackGroup{transform-origin:50% 0%;animation:hairfloat 5.5s ease-in-out infinite reverse}
+#body{transform-origin:50% 100%;animation:breathe 3.8s ease-in-out infinite}#arms{transition:transform .45s ease}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(2px) scaleY(1.012)}}@keyframes hairfloat{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(1deg)}}
+.blink{animation:blink .16s ease-in-out}@keyframes blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+#mouthGroup{transform-origin:50% 50%}#mouthOpen{opacity:0}#mouthClosed{opacity:1}.talking #mouthOpen{opacity:1}.talking #mouthClosed{opacity:0}
+.confused #head{transform:rotate(5deg) translateX(4px)}.angry #head{transform:rotate(-2deg)}.sleeping #head{transform:rotate(9deg) translateY(16px)}.happy #head{transform:rotate(-2deg)}.thinking #head{transform:rotate(3deg)}
+.sleeping .eyeOpen{opacity:0}.sleeping .eyeShut{opacity:1}.eyeShut{opacity:0;fill:none;stroke:#493348;stroke-width:5;stroke-linecap:round}
+.angry .brow{stroke:#38202f;stroke-width:8}.angry #arms{transform:translateY(-10px)}
+.caption{position:absolute;left:16px;right:16px;bottom:14px;text-align:center;color:#c9bddf;font-size:12px;pointer-events:none}
+.status{display:flex;align-items:center;gap:9px;margin:0 auto 12px;max-width:660px;color:#c9bddf;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#7ce5c2;box-shadow:0 0 12px #7ce5c2}
+.controls{max-width:660px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.controls button,.speak{border:1px solid #403751;background:linear-gradient(180deg,#211c30,#171321);color:#f5f0ff;border-radius:14px;padding:12px 8px;font:600 13px system-ui;cursor:pointer;min-height:48px}.controls button:active,.speak:active{transform:scale(.97)}button.active{border-color:var(--cyan);box-shadow:inset 0 0 0 1px #56d9ff55;color:#a9edff}
+.talkrow{display:flex;gap:9px;max-width:660px;margin:12px auto}.talkrow input{min-width:0;flex:1;background:#171321;border:1px solid #403751;border-radius:14px;padding:0 14px;color:white;font:14px system-ui}.speak{background:linear-gradient(135deg,#4c2e7b,#17516b);border-color:#6c61a1;padding-inline:18px}
+.note{max-width:660px;margin:16px auto 0;color:#968ba9;font-size:11px;text-align:center}
+@media(max-width:480px){main{padding:14px 12px 26px}.stage{height:60svh;min-height:380px;border-radius:20px}.controls{gap:7px}.controls button{font-size:12px;padding:10px 4px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">A.S.T.A.<small>LIVE AVATAR LAB · WEB DEMO</small></div><div class="live">● DEMO ONLINE</div></header>
+<section class="stage" id="stage" aria-label="Avatar Asta"><div class="avatar">
+<svg id="asta" viewBox="0 0 520 620" role="img" aria-label="Ilustrasi avatar Asta">
+<defs><linearGradient id="iris" x2="0" y2="1"><stop stop-color="#8ceaff"/><stop offset=".55" stop-color="#4d91e9"/><stop offset="1" stop-color="#5d4ca8"/></linearGradient><linearGradient id="hairGrad" x2="1" y2="1"><stop stop-color="#51406e"/><stop offset=".4" stop-color="#211b2d"/><stop offset="1" stop-color="#39264e"/></linearGradient><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#343142"/><stop offset="1" stop-color="#111119"/></linearGradient></defs>
+<ellipse cx="260" cy="575" rx="175" ry="20" fill="#0008"/>
+<g id="hairBackGroup"><path class="hairBack" fill="url(#hairGrad)" d="M115 220 Q80 45 220 24 Q350 -5 405 120 Q455 250 478 550 L430 585 Q420 450 390 365 L105 590 Q95 450 55 390 Q75 300 115 220Z"/><path class="shine" d="M112 200 Q95 90 185 45 M405 160 Q460 270 450 430 M95 420 Q55 490 80 535"/></g>
+<g id="body"><path class="jacket" fill="url(#coat)" d="M112 360 Q155 330 205 330 L315 330 Q380 330 414 370 L485 620H35Z"/><path class="jacket2" d="M180 340 L210 390 L260 430 L310 390 L340 340 Q315 320 260 322 Q205 322 180 340Z"/><path class="jacket" d="M192 365 L260 425 L328 365 L350 620H170Z"/><path class="line" d="M310 390 L310 470 L340 505 L340 610"/><path class="cyan" d="M252 356h12v38h-12z"/><path fill="#aaa5bd" d="M360 380h45v10h-45z"/><text x="260" y="515" fill="#c7c1d7" font-size="14" letter-spacing="4" text-anchor="middle">ASTA</text><path class="jacket2" d="M65 400 Q115 350 160 380 L135 620H25Z M360 380 Q410 350 455 400 L495 620H380Z"/></g>
+<g id="arms"><path class="jacket" d="M68 390 Q20 435 28 525 L65 550 L105 455Z"/><path class="jacket" d="M452 390 Q500 435 492 525 L455 550 L415 455Z"/></g>
+<g id="head"><path class="skin" d="M165 170 Q160 90 260 85 Q365 85 355 190 L340 285 Q320 350 260 360 Q200 350 180 285Z"/><path class="shadow" d="M180 250 Q210 290 260 290 Q320 290 345 245 Q330 330 260 350 Q195 335 180 250Z"/>
+<g id="eyes"><path class="brow" d="M183 203 Q215 180 242 199 M280 199 Q315 178 344 202"/><g class="eyeOpen"><path class="eyeWhite" d="M177 225 Q210 190 246 222 Q220 260 185 243Z"/><path class="eyeWhite" d="M274 222 Q310 190 347 225 L339 243 Q300 260 274 222Z"/><ellipse class="iris" cx="214" cy="229" rx="17" ry="20"/><ellipse class="iris" cx="310" cy="229" rx="17" ry="20"/><ellipse class="pupil" cx="216" cy="231" rx="8" ry="13"/><ellipse class="pupil" cx="312" cy="231" rx="8" ry="13"/><circle class="glint" cx="208" cy="220" r="6"/><circle class="glint" cx="304" cy="220" r="6"/></g><path class="eyeShut" d="M184 233 Q214 251 244 232 M278 232 Q310 251 340 233"/></g>
+<path d="M258 242q-8 17 3 19" fill="none" stroke="#d69ba8" stroke-width="3" stroke-linecap="round"/>
+<g id="mouthGroup"><path id="mouthClosed" d="M238 294 Q260 304 282 293" fill="none" stroke="#9d5269" stroke-width="4" stroke-linecap="round"/><g id="mouthOpen"><ellipse class="mouth" cx="260" cy="297" rx="18" ry="12"/><path class="mouthInner" d="M244 297q16-8 32 0q-3 10-16 10q-13 0-16-10Z"/><path class="teeth" d="M246 294q14-5 28 0v4h-28Z"/></g></g>
+<path class="skin" d="M166 238 Q145 220 151 253 Q158 276 178 267 M353 238 Q374 220 369 253 Q362 276 342 267"/><path class="cyan" d="M374 270h8v45h-8z"/><path fill="#d4d2e8" d="M375 263h6v9h-6z"/></g>
+<g id="hairFront"><path class="hair" fill="url(#hairGrad)" d="M145 225 Q100 120 150 54 Q205 -5 283 25 Q390 12 390 145 Q390 200 362 239 Q350 185 330 150 Q295 190 265 220 Q278 160 275 120 Q235 190 190 218 Q205 160 215 125 Q178 170 145 225Z"/><path class="hair" d="M165 80 Q205 25 252 35 Q225 92 195 125 Q190 180 150 240 Q150 145 165 80Z"/><path class="shine" d="M180 65 Q220 25 258 36 M302 43 Q360 65 367 128 M170 160 Q180 115 208 87"/></g>
+<g><path fill="#d5d5e7" d="M344 100l36-32 5 8-35 34z"/><path class="cyan" d="M359 121l27-29 5 8-26 29z"/></g></svg></div><div class="caption" id="caption">A.S.T.A. · Standby mode</div></section>
+<div class="status"><span class="dot" id="dot"></span><span id="status">Standby · Menunggu interaksi</span></div>
+<div class="controls" id="controls"><button data-state="idle" class="active">Standby</button><button data-state="happy">Senang</button><button data-state="angry">Marah</button><button data-state="confused">Bingung</button><button data-state="thinking">Berpikir</button><button data-state="sleeping">Tidur</button><button data-state="surprised">Kaget</button><button data-state="wake">Bangunkan</button></div>
+<div class="talkrow"><input id="words" maxlength="160" value="Halo! Ada yang bisa kubantu?" aria-label="Teks untuk diucapkan"><button class="speak" id="speak">▶ Bicara</button></div>
+<p class="note">Prototipe interaktif SVG/CSS. Lip-sync masih simulasi; belum memakai Live2D Cubism atau rig mesh.</p>
+</main>
+<script>
+const stage=document.getElementById('stage'),statusEl=document.getElementById('status'),caption=document.getElementById('caption'),dot=document.getElementById('dot'),buttons=[...document.querySelectorAll('[data-state]')];let state='idle',talkTimer=null,idleTimer=null;
+function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(!speechSynthesis.speaking)setState('sleeping')},45000)}
+function setState(next){state=next;stage.className='stage '+(next==='wake'?'idle':next);const labels={idle:['Standby · Menunggu interaksi','A.S.T.A. · Standby mode'],happy:['Senang · Energi positif','A.S.T.A. · Senang'],angry:['Kesal · Jangan ditunda terus!','A.S.T.A. · Kesal'],confused:['Bingung · Sedang mencoba memahami','A.S.T.A. · Bingung'],thinking:['Berpikir · Memproses sesuatu','A.S.T.A. · Menganalisis'],sleeping:['Tidur · Tidak ada aktivitas','Zzz… A.S.T.A. tertidur'],surprised:['Terkejut · Ada sesuatu?','A.S.T.A. · Terkejut'],wake:['Terbangun · Kembali aktif','A.S.T.A. · Bangun']};statusEl.textContent=labels[next][0];caption.textContent=labels[next][1];dot.style.background=next==='sleeping'?'#a879ff':next==='angry'?'#ff8585':'#7ce5c2';buttons.forEach(b=>b.classList.toggle('active',b.dataset.state===next));if(next==='wake')setTimeout(()=>setState('idle'),700);resetIdle()}
+function stopTalk(){clearInterval(talkTimer);stage.classList.remove('talking');document.getElementById('mouthOpen').style.transform=''}
+buttons.forEach(b=>b.addEventListener('click',()=>{speechSynthesis.cancel();stopTalk();setState(b.dataset.state)}));
+function speak(){const text=document.getElementById('words').value.trim();if(!text)return;speechSynthesis.cancel();stopTalk();setState('happy');const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=1;u.pitch=1.08;u.onstart=()=>{stage.classList.add('talking');talkTimer=setInterval(()=>{document.getElementById('mouthOpen').style.transform='scaleY('+(0.65+Math.random()*.8)+')'},115);statusEl.textContent='Berbicara · Menyampaikan respons'};u.onend=()=>{stopTalk();setState('idle')};u.onerror=()=>{stopTalk();setState('idle')};speechSynthesis.speak(u)}
+document.getElementById('speak').addEventListener('click',speak);stage.addEventListener('click',()=>{if(state==='sleeping')setState('wake');else{setState('happy');setTimeout(()=>{if(state==='happy')setState('idle')},1800)}});
+function blink(){if(state!=='sleeping'){const e=document.querySelector('#eyes .eyeOpen');e.classList.add('blink');setTimeout(()=>e.classList.remove('blink'),170)}setTimeout(blink,2200+Math.random()*3300)}setTimeout(blink,1200);resetIdle();
+</script></body></html>
